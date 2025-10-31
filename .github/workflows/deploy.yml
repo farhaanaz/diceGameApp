@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install dependencies
+        run: npm ci || echo "no npm dependencies"
+
+      - name: Runt lint/test (if available)
+        run: echo "add your tests here"
+
+      - name: Build static files
+        run: echo "no build step needed for pure HTML/CSS/JS"
+
+      - name: Deploy to github pages
+        uses: peaceiris/action-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: .
